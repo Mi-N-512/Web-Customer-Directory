@@ -1,0 +1,41 @@
+@page
+@model CRUDExample.Pages.CustomerInfo.IndexModel
+@{
+}
+
+<br>
+<h2>Customer List</h2>
+<a class='btn btn-primary btn-sm' href='/customerInfo/CreateInfo/Create' ">New Customer </a>
+<table class = "table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Address</th>
+            <th>Created at</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.listcustomers)
+        { 
+            <tr>
+                <th>@item.id</th>
+                <th>@item.name</th>
+                <th>@item.email</th>
+                <th>@item.phone</th>
+                <th>@item.address</th>
+                <th>@item.created_at</th>
+                <td>
+                    <a class ="btn btn-primary btn-sm" href = "/CustomerInfo/Edit?id=@item.id">Edit </a>
+                    <a class="btn btn-danger btn-sm" href = "/CustomerInfo/Delete?id=@item.id" >Delete </a>
+                </td>
+
+        </tr>
+        }
+    </tbody>
+</table>
+
+
